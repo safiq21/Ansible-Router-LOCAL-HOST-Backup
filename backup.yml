@@ -1,0 +1,13 @@
+---
+- name: Simulate router config backup
+  hosts: routers
+  gather_facts: yes
+  tasks:
+    - name: Collect simulated running config
+      command: cat /etc/hosts
+      register: config_output
+
+    - name: Save config to file
+      copy:
+        content: "{{ config_output.stdout }}"
+        dest: "backups/{{ inventory_hostname }}_{{ ansible_date_time.date}}_{{ ansible_date_time.time}}.cfg"
